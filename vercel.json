@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/lead.js": { "includeFiles": "{Ghid-slabire-2027.pdf,api/email-ghid.html}", "maxDuration": 20 }
+  }
+}

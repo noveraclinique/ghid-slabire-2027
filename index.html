@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previzualizare: ghid gratuit de slăbire 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#193D32;--deep:#0F2A21;--sage:#A8B5A2;--ivory:#F8F6F0;--cream:#EFE8DC;--white:#fff;--ink:#262A26;--muted:#5C625C;--line:#DDD6C9;--err:#9B2C22;--sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#cfd3cc;color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0;letter-spacing:-.025em}
+p{margin:0}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>#simbar,#panel,#v-email,#toasts{display:none!important}#stage{max-width:none!important}</style>
+</head>
+<body>
+
+<!-- ============ SIMULATOR BAR (preview only) ============ -->
+<style>
+#simbar{position:sticky;top:0;z-index:60;background:#1b1e1b;color:#eee;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;font-size:13px}
+#simbar .tag{background:#e0b04a;color:#1b1e1b;font-weight:700;padding:3px 8px;border-radius:3px;font-size:11px;letter-spacing:.04em}
+#simbar .note{color:#9aa39a}
+#simbar .sp{flex:1}
+#simbar .grp{display:flex;background:#2c302c;border-radius:6px;padding:2px}
+#simbar .grp button{background:none;border:0;color:#cfd3cc;padding:7px 11px;border-radius:4px;font-size:13px;min-height:34px}
+#simbar .grp button[aria-pressed=true]{background:#f8f6f0;color:#1b1e1b}
+#simbar .b{background:#e0b04a;color:#1b1e1b;border:0;padding:8px 12px;border-radius:6px;min-height:34px;font-weight:700;font-size:13px}
+@media(max-width:1100px){#simbar .note{display:none}}
+</style>
+<div id="simbar" role="toolbar" aria-label="Preview controls">
+  <span class="tag">PREVIEW</span>
+  <span class="note">Backend, emails and tracking are simulated here. Nothing is sent or stored outside this browser.</span>
+  <span class="sp"></span>
+  <div class="grp" id="viewBtns"><button data-view="landing" aria-pressed="true">Page</button><button data-view="email" aria-pressed="false">Email</button></div>
+  <div class="grp" id="devBtns"><button data-dev="desktop" aria-pressed="true">Desktop</button><button data-dev="mobile" aria-pressed="false">Mobile</button></div>
+  <button class="b" id="panelBtn" aria-expanded="false">Control panel</button>
+</div>
+
+<div id="stage">
+<style>
+#stage.mobile{padding:24px 12px 60px}
+#site{container:site/inline-size;background:var(--ivory);margin:0 auto;position:relative}
+#stage.mobile #site{max-width:390px;border-radius:28px;overflow:clip;box-shadow:0 0 0 10px #1b1e1b,0 20px 60px rgba(0,0,0,.25);transform:translateZ(0)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+@container site (min-width:760px){.wrap{padding-inline:48px}}
+.sec{padding:88px 0}
+@container site (min-width:760px){.sec{padding:128px 0}}
+.h2{font-size:clamp(28px,4.4cqi,46px);color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:var(--ivory);border:0;border-radius:2px;padding:16px 30px;font-weight:500;font-size:15px;min-height:54px;text-decoration:none;transition:background .25s}
+.btn:hover{background:var(--deep)}
+.btn.light{background:var(--ivory);color:var(--deep)}.btn.light:hover{background:var(--cream)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.small{font-size:13.5px;color:var(--muted);line-height:1.55}
+.ph-img{position:relative;background:#DDD6C9;overflow:hidden;display:grid;place-items:center;color:#7b7d74}
+.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-img .cap{font-size:12px;text-align:center;padding:14px;max-width:24ch;line-height:1.4}
+.ph-img.has .cap{display:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+<div id="site">
+
+<!-- ================= LANDING ================= -->
+<div class="view" id="v-landing">
+
+<!-- HERO -->
+<style>
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px}
+.logo{font-size:17px;font-weight:500;color:var(--green);letter-spacing:-.01em}
+.hdr .btn{display:none;padding:10px 20px;min-height:44px;font-size:14px}
+@container site (min-width:760px){.hdr .btn{display:inline-flex}}
+.hero{display:grid;gap:56px;padding-top:24px;padding-bottom:96px;align-items:center}
+@container site (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px;padding-top:48px;padding-bottom:128px}}
+.label{font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--green)}
+.hero h1{font-size:clamp(38px,6.2cqi,66px);color:var(--green);margin-top:18px;max-width:12ch;line-height:1.04}
+.hero .lead{margin-top:24px;font-size:17.5px;max-width:42ch;color:var(--ink)}
+.hero .btn{margin-top:32px}
+.hero .small{margin-top:12px}
+.hproof{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink);max-width:40ch}
+.hproof b{font-weight:600;color:var(--green)}
+.hvis{position:relative;justify-self:center;width:min(100%,460px);padding-left:56px;padding-bottom:48px}
+.hvis .photo{aspect-ratio:4/5}
+.hvis .photo img{object-position:50% 28%}
+.cover{position:absolute;left:0;bottom:0;width:47%;aspect-ratio:210/297;box-shadow:0 30px 60px rgba(15,42,33,.30),0 2px 6px rgba(15,42,33,.12);transform:rotate(-3deg);z-index:2;border-radius:4px}
+.cover .under{position:absolute;inset:0;background:#fff;transform:translate(6px,5px);z-index:-1;box-shadow:0 2px 8px rgba(0,0,0,.1);border-radius:4px}
+.cover .under.u2{transform:translate(11px,10px);background:#F3EFE7;z-index:-2}
+.cover .pg{position:absolute;inset:0;background:var(--green);color:var(--ivory);display:flex;flex-direction:column;align-items:center;padding:8% 14% 0;overflow:hidden;border-radius:4px}
+.cover .pg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4%;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0));z-index:2}
+.cover .cph{position:relative;width:100%;aspect-ratio:3/4;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 2px rgba(248,246,240,.9),0 8px 18px rgba(0,0,0,.28)}
+.cover .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .cb{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5em;padding:6% 0}
+.cover .t{font-size:clamp(9px,1.75cqi,14px);font-weight:500;line-height:1.15;letter-spacing:-.015em}
+.cover .a{font-size:clamp(5.5px,1.05cqi,8.5px);font-weight:500;color:var(--sage);letter-spacing:.18em;text-transform:uppercase}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+.hvis{padding-bottom:56px}
+</style>
+<div class="wrap"><header class="hdr"><span class="logo">Olivia Niță</span><button class="btn js-cta" data-cta="header">Descarcă ghidul gratuit</button></header></div>
+<section class="hero wrap">
+  <div>
+    <h1>Ghid PDF gratuit: Cum să slăbești 10 kilograme în 3 luni în 2027</h1>
+    <p class="lead">Fă din 2027 ultimul an în care îți propui să slăbești. Descoperă cum să îți construiești o alimentație echilibrată și o rutină care să te ajute să obții rezultate pe termen lung.</p>
+    <button class="btn js-cta" id="heroCta" data-cta="hero">Descarcă ghidul gratuit</button>
+    <p class="small">100% gratuit. Îl primești direct pe email.</p>
+  </div>
+  <div class="hvis">
+    <div class="ph-img photo" data-slot="hero"><span class="cap">Fotografia Oliviei</span></div>
+    <div class="cover" data-cover><span class="under u2"></span><span class="under"></span><div class="pg"><div class="cph"><img src="guide/cover-food.jpg" alt=""></div><div class="cb"><span class="t">Cum să slăbești 10 kilograme în 3 luni în 2027</span><span class="a">Olivia Niță</span></div></div></div>
+  </div>
+</section>
+
+<!-- PROOF BAND -->
+<style>
+.band{background:var(--green);color:var(--ivory);padding:56px 0}
+@container site (min-width:760px){.band{padding:72px 0}}
+.band ul{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+@container site (min-width:760px){.band ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
+.band li{display:grid;gap:8px;align-content:start}
+@container site (min-width:760px){.band li+li{border-left:1px solid rgba(168,181,162,.3);padding-left:48px}}
+.band b{font-size:clamp(44px,6.4cqi,68px);font-weight:300;line-height:1;letter-spacing:-.04em}
+.band span{font-size:15px;color:#CCD5C8;max-width:30ch}
+</style>
+<section class="band">
+  <div class="wrap">
+    <ul class="reveal">
+      <li><b>3.000+</b><span>femei îndrumate în procesul de slăbire de Olivia și echipa ei</span></li>
+      <li><b>5–30 kg</b><span>slăbite de clientele noastre, în funcție de obiectivul fiecăreia</span></li>
+      <li><b>4</b><span>specializări într-o singură echipă: dieteticieni, antrenori personali, psihoterapeut și kinetoterapeut</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRANSFORMATIONS -->
+<style>
+.trans{background:var(--white)}
+.trans .top{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+.trans h2{max-width:17ch}
+.trans .tlead{margin-top:18px;font-size:17px;max-width:46ch;color:var(--ink)}
+.trans .track{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
+@container site (min-width:760px){.trans .track{margin-inline:-48px;padding-inline:48px;scroll-padding-inline:48px}}
+.track{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:6px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 auto;scroll-snap-align:center;margin:0;display:grid;gap:10px}
+@container site (min-width:760px){.tcard{scroll-snap-align:start}}
+.tcard img{display:block;width:auto;height:auto;max-height:clamp(340px,46cqi,520px);max-width:86cqi}
+.tcard figcaption{font-size:14px;color:var(--ink)}
+.tcard figcaption:empty{display:none}
+.tnav{display:flex;gap:8px}
+.tnav button{min-width:48px;height:48px;background:none;border:1px solid var(--line);color:var(--green);font-size:18px}
+.tnav button:hover{border-color:var(--green)}
+.trans .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+</style>
+<section class="sec trans">
+  <div class="wrap">
+    <div class="top reveal"><div><h2 class="h2">Și tu poți începe transformarea ta în 2027.</h2><p class="tlead">Acestea sunt doar câteva dintre cele peste 3.000 de femei care au slăbit alături de noi. Fiecare a pornit de unde ești tu acum.</p></div><div class="tnav"><button id="tPrev" aria-label="Fotografia anterioară">←</button><button id="tNext" aria-label="Fotografia următoare">→</button></div></div>
+    <div class="track" id="track" tabindex="0" aria-label="Transformări ale clientelor"></div>
+    <div class="foot"><p class="small">Fotografii reale ale clientelor, publicate cu acordul lor. Rezultatele individuale pot varia.</p><button class="btn js-cta" data-cta="transformations">Vreau și eu ghidul gratuit</button></div>
+  </div>
+</section>
+
+<!-- INSIDE THE GUIDE -->
+<style>
+.inside .g{display:grid;gap:56px}
+@container site (min-width:900px){.inside .g{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:88px;align-items:start}}
+.inside ol{list-style:none;padding:0;margin:40px 0 0;display:grid}
+.inside li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:24px 0;border-top:1px solid var(--line)}
+.inside li:last-child{border-bottom:1px solid var(--line)}
+.inside .n{font-size:14px;color:var(--sage);font-weight:500;padding-top:3px}
+.inside h3{font-size:19px;color:var(--green);letter-spacing:-.01em}
+.inside li p{grid-column:2;color:var(--muted);font-size:15.5px}
+.inside .btn{margin-top:40px}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+@container site (min-width:900px){.pages{position:sticky;top:110px}}
+.page{aspect-ratio:210/297;background:var(--white);box-shadow:0 12px 32px rgba(15,42,33,.14);padding:10% 9%;display:flex;flex-direction:column;gap:5%;position:relative;overflow:hidden}
+.page:nth-child(2){transform:translateY(-28px)}
+.page .gph{font-size:clamp(5px,.95cqi,8px);letter-spacing:.14em;color:var(--sage);font-weight:600}
+.page .gpt{font-size:clamp(8px,1.5cqi,12px);font-weight:500;color:var(--green);line-height:1.15;letter-spacing:-.01em}
+.page i{display:block;height:3px;background:#E6E1D7;border-radius:2px;flex:none}
+.page i.s{width:60%}
+.page .gpimg{aspect-ratio:4/3;background:#ddd center/cover;flex:none}
+.page .gbars{display:grid;gap:5px;margin-top:4%}
+.page .gbars span{display:block;height:6px;background:var(--green);opacity:.85}
+.page .gbars span:nth-child(2){width:72%;background:var(--sage);opacity:1}
+.page .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;flex:none}
+.page .ggrid b{aspect-ratio:1;background:#F1ECE3}
+.page .ggrid b:nth-child(3n+1){background:#E3EBE0}
+.page .gpn{margin-top:auto;font-size:clamp(5px,.9cqi,7px);color:#9a9c95;text-align:right}
+.page>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pages-note{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:8px}
+</style>
+<section class="sec inside">
+  <div class="wrap g">
+    <div class="reveal">
+      <h2 class="h2">Ce vei descoperi în ghidul gratuit?</h2>
+      <ol>
+        <li><span class="n">01</span><h3>Cum îți calculezi corect deficitul caloric</h3><p>Învață să îți calculezi necesarul caloric de menținere și să stabilești un deficit caloric potrivit obiectivelor tale.</p></li>
+        <li><span class="n">02</span><h3>Idei de rețete echilibrate și delicioase</h3><p>Descoperă cum poți mânca gustos și variat, fără să simți că ești la dietă.</p></li>
+        <li><span class="n">03</span><h3>Cum îți alcătuiești propriul plan de mese</h3><p>Învață să îți organizezi alimentația în funcție de programul, preferințele și obiectivele tale.</p></li>
+        <li><span class="n">04</span><h3>Cum să rămâi consecventă pe termen lung</h3><p>Descoperă strategii practice prin care să nu te mai bazezi doar pe motivația de la începutul anului.</p></li>
+      </ol>
+      <button class="btn js-cta" data-cta="inside">Descarcă ghidul gratuit</button>
+    </div>
+    <div class="pages reveal" id="pages"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.about{background:var(--cream)}
+.about .g{display:grid;gap:44px;align-items:start}
+@container site (min-width:900px){.about .g{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:96px}}
+.about .ph-img{aspect-ratio:4/5;width:min(78%,380px);justify-self:center}
+.about .ph-img img{object-position:50% 25%}
+.about h2{max-width:18ch}
+.about .txt p{margin-top:20px;font-size:17px;max-width:48ch}
+.about .sig{margin-top:28px;font-weight:500;color:var(--green)}
+.team{margin-top:40px;padding-top:28px;border-top:1px solid #D9CFBF}
+.team .tt{margin:0!important;font-size:15px!important;color:var(--muted)}
+.team ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.team li{display:grid;gap:2px;align-content:start}
+.team b{font-weight:500;color:var(--green);font-size:16px}
+.team span{font-size:14px;color:var(--muted)}
+</style>
+<section class="sec about">
+  <div class="wrap g">
+    <div class="ph-img reveal" data-slot="about"><span class="cap">Fotografia Oliviei</span></div>
+    <div class="txt reveal">
+      <h2 class="h2">Vreau să te ajut să faci lucrurile diferit în 2027.</h2>
+      <p>Am creat acest ghid pentru femeile care își doresc să slăbească, dar care nu mai vor să apeleze la diete restrictive sau soluții temporare.</p>
+      <p>Îmi doresc să înțelegi cum să îți construiești o alimentație echilibrată, să obții rezultate și, cel mai important, să le menții.</p>
+      <p class="sig">Olivia Niță</p>
+      <div class="team">
+        <p class="tt">Rezultatele clientelor noastre vin din munca unei echipe întregi:</p>
+        <ul>
+          <li><b>Dieteticieni</b><span>plan alimentar și educație nutrițională</span></li>
+          <li><b>Antrenori personali</b><span>mișcare și masă musculară</span></li>
+          <li><b>Psihoterapeut</b><span>relația cu mâncarea și mâncatul emoțional</span></li>
+          <li><b>Kinetoterapeut</b><span>mișcare adaptată și mobilitate</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<style>
+.final{background:var(--green);color:var(--ivory)}
+.final h2{font-size:clamp(32px,5.4cqi,58px);max-width:15ch}
+.final p{margin-top:22px;font-size:18px;color:#D9DED6;max-width:44ch}
+.final .btn{margin-top:40px}
+.final .fproof{margin-top:16px;font-size:14px;color:var(--sage)}
+footer{background:var(--deep);color:#A8B5A2;font-size:13px;padding:40px 0 56px}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:baseline}
+footer button{background:none;border:0;color:#D7DDD3;padding:6px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="sec final" id="final">
+  <div class="wrap reveal">
+    <h2>Nu te baza doar pe motivația din ianuarie.</h2>
+    <p>Începe anul cu un plan clar și cu informațiile de care ai nevoie pentru a face o schimbare pe termen lung.</p>
+    <button class="btn light js-cta" data-cta="final">Descarcă ghidul gratuit</button>
+    <p class="fproof">Alătură-te celor peste 3.000 de femei care au început deja.</p>
+  </div>
+</section>
+<footer><div class="wrap row"><span>ADVANCED NUTRITION TECH S.R.L. · Reg. com.: J2026001784004 · CIF: RO53250636</span><span><button data-modal="privacy">Politica de confidențialitate</button> · <button id="cookieSettings">Setări cookie</button></span></div></footer>
+
+<!-- sticky mobile CTA -->
+<style>
+.stk{position:sticky;bottom:0;height:0;z-index:20}
+.stk .in{position:absolute;left:12px;right:12px;bottom:12px;transform:translateY(140%);opacity:0;transition:transform .35s,opacity .35s}
+.stk.show .in{transform:none;opacity:1}
+.stk .btn{width:100%;min-height:50px;box-shadow:0 6px 20px rgba(15,42,33,.2)}
+@container site (min-width:760px){.stk{display:none}}
+</style>
+<div class="stk" id="stk"><div class="in"><button class="btn js-cta" data-cta="sticky_mobile">Descarcă ghidul gratuit</button></div></div>
+
+<!-- cookie banner -->
+<style>
+.ck{position:sticky;bottom:0;height:0;z-index:30}
+.ck .in{position:absolute;left:12px;right:12px;bottom:12px;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,42,33,.12);padding:18px 20px;display:grid;gap:12px;font-size:13.5px;max-width:560px}
+@container site (min-width:760px){.ck .in{left:24px;right:auto}}
+.ck .acts{display:flex;flex-wrap:wrap;gap:8px}
+.ck .btn{min-height:44px;padding:10px 18px;font-size:14px}
+.ck .btn.line{background:none;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.ck .lnk{background:none;border:0;padding:0;text-decoration:underline;color:var(--green);font-size:13.5px}
+</style>
+<div class="ck" id="ck" hidden><div class="in" role="dialog" aria-label="Cookie-uri">
+  <p>Folosim cookie-uri pentru a măsura eficiența reclamelor (Meta Pixel). Le activăm doar dacă ești de acord. Detalii în <button class="lnk" data-modal="privacy">politica de confidențialitate</button>.</p>
+  <div class="acts"><button class="btn" id="ckYes">Accept</button><button class="btn line" id="ckNo">Doar cele necesare</button></div>
+</div></div>
+</div><!-- /landing -->
+
+<!-- ================= EMAIL PREVIEW ================= -->
+<style>
+#v-email{background:#ECEAE4;padding:28px 12px 64px}
+.mhead{max-width:600px;margin:0 auto 12px;background:#fff;border:1px solid #ddd;padding:14px 18px;font-size:13.5px;display:grid;gap:3px}
+.mhead .s{font-size:18px;font-weight:600}
+.mhead .simn{margin-top:6px;background:#fff6dc;color:#7a5a12;font-size:12px;padding:6px 10px}
+</style>
+<div class="view" id="v-email" hidden><div class="mhead" id="mHead"></div><div id="mBody"></div></div>
+
+</div><!-- /site -->
+</div><!-- /stage -->
+
+<!-- ================= LEAD FORM MODAL ================= -->
+<style>
+.lm{position:fixed;inset:0;z-index:70;background:rgba(15,42,33,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.lm.on{display:flex}
+.lm .card{background:var(--ivory);width:min(100%,480px);max-height:92vh;overflow:auto;padding:36px 28px 28px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.lm .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--green)}
+.lm h2{font-size:26px;color:var(--green);padding-right:32px}
+.field{display:grid;gap:6px;margin-top:18px}
+.field label{font-size:14px;font-weight:500}
+.field label span{font-weight:400;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:16px;padding:11px 0;border:0;border-bottom:1px solid #B9B2A4;background:transparent;border-radius:0;min-height:46px;color:var(--ink)}
+.field input:focus,.field select:focus{outline:0;border-bottom:2px solid var(--green);padding-bottom:10px}
+.field.bad input{border-bottom:2px solid var(--err);padding-bottom:10px}
+.field .err{font-size:13px;color:var(--err);display:none}
+.field.bad .err{display:block}
+.combo{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end}
+.combo select{width:auto;padding-right:6px}
+.ig{display:grid;grid-template-columns:auto 1fr;align-items:end}
+.ig b{font-weight:400;padding:11px 2px 12px 0;border-bottom:1px solid #B9B2A4;color:var(--muted)}
+.sugg{font-size:13px}.sugg button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:10px;margin-top:22px;font-size:13px;color:var(--muted);line-height:1.5}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green)}
+.lm .btn{width:100%;margin-top:22px}
+.spin{width:16px;height:16px;border:2px solid rgba(248,246,240,.4);border-top-color:var(--ivory);border-radius:50%;animation:sp .8s linear infinite;margin-right:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.priv{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.55}
+.priv button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;font-size:inherit}
+.ferr{margin-top:14px;font-size:14px;color:var(--err);display:none}
+.ferr.on{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:left}
+.done h2{font-size:28px}
+.done p{margin-top:14px;font-size:16px}
+.done .btn{margin-top:26px}
+</style>
+<div class="lm" id="lm" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+  <div class="card">
+    <button class="x" id="lmClose" aria-label="Închide">×</button>
+    <form id="leadForm" novalidate>
+      <h2 id="lmTitle">Unde îți trimitem ghidul gratuit?</h2>
+      <div class="field" id="f-name"><label for="fname">Prenume</label><input id="fname" autocomplete="given-name" maxlength="40"><span class="err"></span></div>
+      <div class="field" id="f-email"><label for="femail">Adresă de email</label><input id="femail" type="email" inputmode="email" autocomplete="email"><span class="err"></span><span class="sugg" id="sugg"></span></div>
+      <div class="field" id="f-phone"><label for="fphone">Număr de WhatsApp <span data-opt="phone"></span></label><div class="combo"><select id="fcc" aria-label="Prefix țară"><option value="+40">🇷🇴 +40</option><option value="+373">🇲🇩 +373</option><option value="+39">🇮🇹 +39</option><option value="+34">🇪🇸 +34</option><option value="+49">🇩🇪 +49</option><option value="+44">🇬🇧 +44</option></select><input id="fphone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="7xx xxx xxx"></div><span class="err"></span></div>
+      <div class="field" id="f-ig"><label for="fig">Utilizator Instagram <span data-opt="ig"></span></label><div class="ig"><b>@</b><input id="fig" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="utilizator"></div><span class="err"></span></div>
+      <div class="hp" aria-hidden="true"><label for="fweb">Website</label><input id="fweb" tabindex="-1" autocomplete="off"></div>
+      <label class="chk"><input type="checkbox" id="fmkt"><span>Opțional: vreau să primesc pe email noutăți, rețete și oferte de la Olivia Niță. Mă pot dezabona oricând.</span></label>
+      <button type="submit" class="btn" id="submitBtn">Trimite-mi ghidul gratuit</button>
+      <p class="ferr" id="ferr" role="alert"></p>
+      <p class="priv">Folosim datele tale ca să îți trimitem ghidul. Le prelucrăm conform <button type="button" data-modal="privacy">politicii de confidențialitate</button>. Ghidul îl primești indiferent dacă bifezi sau nu acordul de mai sus.</p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2>Ghidul tău este pe drum! 🤍</h2>
+      <p>Verifică-ți adresa de email. În câteva momente vei primi ghidul gratuit.</p>
+      <p class="small">Dacă nu găsești emailul, verifică și folderul Spam sau Promotions.</p>
+      <p class="small" id="dupNote" hidden>Această adresă era deja înscrisă, așa că ți-am retrimis ghidul.</p>
+      <a class="btn" id="igBtn" target="_blank" rel="noopener">Urmărește-mă pe Instagram</a>
+    </div>
+  </div>
+</div>
+
+<!-- generic info modal -->
+<style>
+.im{position:fixed;inset:0;z-index:80;background:rgba(15,42,33,.55);display:none;place-items:center;padding:16px}
+.im.on{display:grid}
+.im .card{background:var(--ivory);max-width:600px;width:100%;max-height:85vh;overflow:auto;padding:32px 28px;position:relative}
+.im h3{font-size:24px;color:var(--green);margin-bottom:12px;padding-right:40px}
+.im p{font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.im .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--green)}
+.im h4{font-size:15px;font-weight:500;color:var(--green);margin:20px 0 8px}.im .upd{font-size:12.5px}.im .flag{font-size:12px;background:#fff6dc;color:#7a5a12;padding:8px 10px;margin-bottom:14px}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:95;display:grid;gap:8px;width:min(92vw,460px)}
+.toast{background:#1b1e1b;color:#f3f3ef;padding:12px 14px;font-size:13.5px;border-radius:6px;display:flex;gap:10px}
+.toast .tag{background:#e0b04a;color:#1b1e1b;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;flex:none;align-self:flex-start;margin-top:2px}
+</style>
+<div class="im" id="im" role="dialog" aria-modal="true"><div class="card"><button class="x" id="imClose" aria-label="Închide">×</button><h3 id="imT"></h3><div id="imB"></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ================= CONTROL PANEL (preview only) ================= -->
+<style>
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(100vw,460px);z-index:90;background:#f4f4f1;color:#222;box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .3s;display:grid;grid-template-rows:auto auto 1fr;font-size:14px}
+#panel.on{transform:none}
+.pt{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#1b1e1b;color:#fff}
+.pt button{background:none;border:0;color:#fff;font-size:24px;width:40px;height:40px}
+.ptabs{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #ddd}
+.ptabs button{flex:none;background:none;border:0;padding:12px;font-size:13px;color:#555;border-bottom:2px solid transparent;min-height:44px}
+.ptabs button[aria-selected=true]{border-color:#1b1e1b;color:#111;font-weight:700}
+.pbody{overflow:auto;padding:16px}
+.pbody h4{margin:18px 0 8px;font-size:13px}.pbody h4:first-child{margin-top:0}
+.pf{display:grid;gap:4px;margin-bottom:10px}
+.pf label{font-size:12px;color:#555;font-weight:600}
+.pf input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #ccc;border-radius:4px;background:#fff}
+.sw{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}.sw input{width:18px;height:18px}
+.pnote{font-size:12.5px;color:#666;line-height:1.5;margin-bottom:10px}
+.pb{background:#fff;border:1px solid #bbb;border-radius:5px;padding:8px 12px;font-size:13px;min-height:38px}
+.pb.dark{background:#1b1e1b;color:#fff;border-color:#1b1e1b}.pb.warn{background:#9b2c22;color:#fff;border-color:#9b2c22}
+.pbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.slot{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e3df}
+.slot .th{width:52px;height:52px;background:#ddd center/cover;border-radius:4px}
+.slot label.pb{cursor:pointer;display:inline-flex;align-items:center}
+.slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}.tbl th,.tbl td{text-align:left;padding:6px 4px;border-bottom:1px solid #e3e3df;vertical-align:top}
+.st{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:3px}
+.st.ok{background:#dfe8dc;color:#24503c}.st.fail{background:#f6dcd8;color:#8a2a20}.st.sim{background:#fff3cf;color:#7a5a12}
+.evt{border-bottom:1px solid #e3e3df;padding:7px 0;font-size:12.5px}
+.ch{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px}
+.ch.Pixel{background:#e3ecff;color:#2a4aa0}.ch.CAPI{background:#efe3ff;color:#5b2aa0}.ch.Server{background:#dfe8dc;color:#24503c}.ch.Email{background:#fde6d2;color:#8a4a10}.ch.Blocked{background:#eee;color:#555}
+.evt code{display:block;font-size:11.5px;color:#666;word-break:break-all}
+textarea.out{width:100%;min-height:110px;font:11.5px ui-monospace,monospace}
+</style>
+<aside id="panel" aria-label="Preview control panel" aria-hidden="true">
+  <div class="gpt"><b>Control panel · simulation</b><button id="pClose" aria-label="Close">×</button></div>
+  <div class="ptabs" role="tablist" id="ptabs">
+    <button data-tab="settings" aria-selected="true">Settings</button>
+    <button data-tab="images" aria-selected="false">Images</button>
+    <button data-tab="leads" aria-selected="false">Leads</button>
+    <button data-tab="events" aria-selected="false">Tracking</button>
+    <button data-tab="tests" aria-selected="false">Tests</button>
+  </div>
+  <div class="pbody">
+    <section data-pane="settings">
+      <h4>Form fields</h4>
+      <h4>Email &amp; links</h4>
+      <div class="pf"><label>Sender name</label><input data-c="senderName"></div>
+      <div class="pf"><label>Sender email (must be verified on bakeoliv.com)</label><input data-c="senderEmail"></div>
+      <div class="pf"><label>PDF download link</label><input data-c="pdfUrl"></div>
+      <div class="pf"><label>Instagram profile link (to confirm)</label><input data-c="igUrl"></div>
+      <h4>Tracking</h4>
+      <div class="pf"><label>Meta Pixel ID (empty = off)</label><input data-c="pixelId" placeholder="e.g. 123456789012345"></div>
+      <p class="pnote">In production these live in environment variables on the server; API keys are never in the page code.</p>
+    </section>
+    <section data-pane="images" hidden>
+      <p class="pnote">Upload to preview in place (this browser only). Client photos are the 17 you sent; captions are optional and should only use verified figures.</p>
+      <div id="slots"></div>
+      <h4>Client photo captions (optional)</h4>
+      <div id="caps"></div>
+    </section>
+    <section data-pane="leads" hidden>
+      <p class="pnote">Simulated leads, stored only in this browser. In production they go to the database.</p>
+      <div id="leadTbl"></div>
+      <div class="pbs" style="margin-top:10px"><button class="pb dark" id="csvBtn">Export CSV</button><button class="pb" id="csvCopy">Copy</button></div>
+      <textarea class="out" id="csvOut" readonly placeholder="CSV appears here"></textarea>
+    </section>
+    <section data-pane="events" hidden>
+      <p class="pnote">No Pixel script is loaded in the preview. These rows show what would fire. Pixel and Conversions API share one event_id so Meta counts the lead once; Lead fires only after the lead is saved.</p>
+      <div class="pbs"><button class="pb" id="evClear">Clear</button><button class="pb" id="ckReset">Show cookie banner again</button></div>
+      <div id="evList"></div>
+    </section>
+    <section data-pane="tests" hidden>
+      <h4>Failure states</h4>
+      <label class="sw"><input type="checkbox" id="tSave"> Next submit: server error (lead not saved)</label>
+      <label class="sw"><input type="checkbox" id="tMail"> Next submit: email provider fails (lead saved, email queued for retry)</label>
+      <h4>Simulated ad click (UTM)</h4>
+      <div class="pf"><label>utm_source / utm_medium / utm_campaign</label><input id="tUtm" value="facebook / paid_social / ghid_ian2027"></div>
+      <h4>Reset</h4>
+      <div class="pbs"><button class="pb warn" id="resetAll">Reset preview</button></div>
+    </section>
+  </div>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ghid-v1';const PIXEL_ID='684945034402315';
+const DEF={senderName:'Olivia Niță',senderEmail:'hello@bakeoliv.com',pdfUrl:'https://bakeoliv.com/ghid-slabire-2027/ghid.pdf',igUrl:'https://www.instagram.com/bakeoliv/',pixelId:PIXEL_ID,phoneRequired:true,igRequired:true};
+const CLIENTS=[1,2,3,4,5,6,7,8,13,14,15,16,17,9,10,11,12].map(n=>'clients/c'+String(n).padStart(2,'0')+'.jpg');
+let S={cfg:{...DEF},img:{},caps:{},leads:[],events:[],consent:null,failSave:false,failMail:false,view:'landing',device:'desktop'};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S={...S,...d,cfg:{...DEF,...d.cfg}}}catch(e){}
+S.cfg={...DEF};S.cfg.phoneRequired=true;S.cfg.igRequired=true;S.view='landing';S.device='desktop';S.leads=[];S.events=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...S,img:{}}))}catch(_){}}};
+function toast(m){const d=document.createElement('div');d.className='toast';d.innerHTML='<span class="tag">SIM</span><span>'+m+'</span>';$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4200)}
+
+/* ---------- images ---------- */
+const SLOTS=[['hero','Hero photo','olivia.jpg'],['about','About photo','olivia.jpg'],['cover','Guide cover (A4)',''],['p1','Guide page 1',''],['p2','Guide page 2',''],['p3','Guide page 3','']];
+function imgFor(k){return S.img[k]||(SLOTS.find(s=>s[0]===k)||[])[2]||''}
+function renderImages(){
+  $$('[data-slot]').forEach(el=>{const src=imgFor(el.dataset.slot);el.classList.toggle('has',!!src);let im=el.querySelector('img');if(src){if(!im){im=document.createElement('img');im.alt='Olivia Niță';el.appendChild(im)}im.src=src}else im?.remove()});
+  const c=$('[data-cover]');let ci=c.querySelector(':scope>img');if(S.img.cover){if(!ci){ci=document.createElement('img');ci.alt='Coperta ghidului';c.appendChild(ci)}ci.src=S.img.cover}else ci?.remove();
+  const MOCK={p1:`<span class="gph">01 · DEFICIT CALORIC</span><span class="gpt">Cum îți calculezi necesarul caloric</span><i></i><i></i><i class="s"></i><div class="gbars"><span></span><span></span></div><i></i><i class="s"></i><span class="gpn">6</span>`,
+  p2:`<span class="gph">02 · REȚETE</span><span class="gpt">Idei de rețete echilibrate</span><div class="gpimg" style="background-image:url(guide/plan.jpg)"></div><i></i><i class="s"></i><i></i><span class="gpn">14</span>`,
+  p3:`<span class="gph">03 · PLAN DE MESE</span><span class="gpt">Planul tău pentru o săptămână</span><div class="ggrid">${'<b></b>'.repeat(9)}</div><i></i><i class="s"></i><span class="gpn">22</span>`};
+  $('#pages').innerHTML=['p1','p2','p3'].map(k=>S.img[k]?`<div class="page"><img src="${S.img[k]}" alt="Pagină din ghid"></div>`:`<div class="page" aria-hidden="true">${MOCK[k]}</div>`).join('')+'<p class="pages-note">Previzualizări din interiorul ghidului.</p>';
+}
+function renderGallery(){$('#track').innerHTML=CLIENTS.map((src,i)=>`<figure class="tcard"><img src="${src}" alt="Transformarea unei cliente, înainte și după" loading="${i<3?'eager':'lazy'}" decoding="async"><figcaption>${esc(S.caps[i]||'')}</figcaption></figure>`).join('')}
+const stepG=d=>{const t=$('#track'),c=t.querySelector('.tcard');if(c)t.scrollBy({left:d*(c.offsetWidth+12),behavior:'smooth'})};
+$('#tPrev').onclick=()=>stepG(-1);$('#tNext').onclick=()=>stepG(1);
+$('#track').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stepG(1)}if(e.key==='ArrowLeft'){e.preventDefault();stepG(-1)}});
+
+/* ---------- tracking (simulated) ---------- */
+function loadPixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView')}
+function ev(ch,name,params={},id){S.events.unshift({t:Date.now(),ch,name,params,id});S.events=S.events.slice(0,200);save();renderEvents()}
+function pixel(name,params={},id){if(S.consent!=='yes'||!window.fbq)return;if(name==='PageView')return;if(name==='Lead')fbq('track','Lead',params,id?{eventID:id}:undefined);else fbq('trackCustom',name,params)}
+function renderEvents(){$('#evList').innerHTML=S.events.length?S.events.map(e=>`<div class="evt"><span class="ch ${e.ch}">${e.ch}</span><b>${esc(e.name)}</b> <span style="color:#888">${new Date(e.t).toLocaleTimeString('ro-RO')}</span>${e.id?`<code>event_id: ${esc(e.id)}</code>`:''}${Object.keys(e.params||{}).length?`<code>${esc(JSON.stringify(e.params))}</code>`:''}</div>`).join(''):'<p class="pnote">No events yet.</p>'}
+function utm(){const q=new URLSearchParams(location.search);return{utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||''}}
+
+/* ---------- cookie consent ---------- */
+function showCk(){$('#ck').hidden=S.consent!==null}
+$('#ckYes').onclick=()=>{S.consent='yes';save();showCk();loadPixel()};
+if(S.consent==='yes')loadPixel();
+$('#ckNo').onclick=()=>{S.consent='no';save();showCk();ev('Blocked','Pixel not loaded (necessary cookies only)')};
+$('#cookieSettings').onclick=$('#ckReset').onclick=()=>{S.consent=null;save();showCk()};
+
+/* ---------- modal & form ---------- */
+let lastFocus,openedAt=0,started=false;
+function openForm(src){lastFocus=document.activeElement;$('#leadForm').hidden=false;$('#done').hidden=true;$('#ferr').classList.remove('on');$('#lm').classList.add('on');openedAt=Date.now();applyRequired();setTimeout(()=>$('#fname').focus(),60);pixel('CTAClick',{location:src})}
+function closeForm(){$('#lm').classList.remove('on');lastFocus?.focus?.()}
+$$('.js-cta').forEach(b=>b.addEventListener('click',()=>openForm(b.dataset.cta)));
+$('#lmClose').onclick=closeForm;$('#lm').addEventListener('click',e=>{if(e.target.id==='lm')closeForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeInfo();togglePanel(false)}});
+$('#leadForm').addEventListener('focusin',()=>{if(!started){started=true;pixel('FormStart')}});
+function applyRequired(){$('[data-opt=phone]').textContent=S.cfg.phoneRequired?'':'(opțional)';$('[data-opt=ig]').textContent=S.cfg.igRequired?'':'(opțional)'}
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,NAME_RE=/^[A-Za-zÀ-ÖØ-öø-žȘșȚțĂăÂâÎî' -]{2,40}$/u,IG_RE=/^(?!.*\.\.)(?!\.)[A-Za-z0-9._]{1,30}$/;
+const FIX={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gnail.com':'gmail.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','hotmial.com':'hotmail.com','outlok.com':'outlook.com'};
+function setErr(id,m){const f=$('#'+id);f.classList.toggle('bad',!!m);f.querySelector('.err').textContent=m||'';f.querySelectorAll('input').forEach(i=>i.setAttribute('aria-invalid',!!m))}
+function vName(){const v=$('#fname').value.trim();const m=v&&!NAME_RE.test(v)?'Prenumele poate conține doar litere, spații sau cratimă.':'';setErr('f-name',m);return!m}
+function vEmail(){const v=$('#femail').value.trim();const m=!v?'Scrie adresa de email la care vrei să primești ghidul.':!EMAIL_RE.test(v)?'Adresa de email nu pare corectă. Verifică dacă lipsește ceva.':'';setErr('f-email',m);
+  const[u,d]=v.split('@'),fx=FIX[(d||'').toLowerCase()];$('#sugg').innerHTML=fx?`Ai vrut să scrii <button type="button" id="sg">${esc(u)}@${fx}</button>?`:'';if(fx)$('#sg').onclick=()=>{$('#femail').value=u+'@'+fx;$('#sugg').innerHTML='';vEmail()};return!m}
+function phoneE164(){const cc=$('#fcc').value;let n=$('#fphone').value.replace(/[\s().-]/g,'');if(!n)return'';if(n.startsWith('+'))return/^\+\d{8,15}$/.test(n)?n:null;n=n.replace(/^0+/,'');if(cc==='+40')return/^[237]\d{8}$/.test(n)?cc+n:null;return/^\d{6,12}$/.test(n)?cc+n:null}
+function vPhone(){const v=$('#fphone').value.trim();const p=phoneE164();const m=!v&&S.cfg.phoneRequired?'Adaugă numărul de WhatsApp.':v&&p===null?'Numărul nu pare corect. Exemplu: 722 123 456.':'';setErr('f-phone',m);return!m}
+function vIg(){const v=$('#fig').value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');if(v!==$('#fig').value.trim())$('#fig').value=v;const m=!v&&S.cfg.igRequired?'Adaugă utilizatorul de Instagram.':v&&!IG_RE.test(v)?'Utilizatorul poate conține litere, cifre, punct și underscore.':'';setErr('f-ig',m);return!m}
+$('#fname').addEventListener('blur',()=>$('#fname').value&&vName());$('#femail').addEventListener('blur',()=>$('#femail').value&&vEmail());$('#fphone').addEventListener('blur',vPhone);$('#fig').addEventListener('blur',vIg);
+$$('#leadForm input').forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.field');if(f?.classList.contains('bad')){({'f-name':vName,'f-email':vEmail,'f-phone':vPhone,'f-ig':vIg})[f.id]?.()}}));
+
+let busy=false;
+$('#leadForm').addEventListener('submit',e=>{
+  e.preventDefault();if(busy)return;$('#ferr').classList.remove('on');
+  const ok=[vName(),vEmail(),vPhone(),vIg()];if(ok.includes(false)){$('#leadForm .field.bad input')?.focus();return}
+  /* spam: honeypot + too-fast submit -> pretend success, store nothing */
+  if($('#fweb').value||Date.now()-openedAt<1500){showDone(false);return}
+  busy=true;const b=$('#submitBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Se trimite…';
+  const eid='lead_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const payload={firstName:$('#fname').value.trim(),email:$('#femail').value.trim().toLowerCase(),phone:phoneE164()||'',instagram:$('#fig').value.trim(),marketingConsent:$('#fmkt').checked,...utm(),referrer:document.referrer||'',website:$('#fweb').value,eventId:eid};
+  fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(r=>r.ok?r.json():Promise.reject(r))
+    .then(()=>{pixel('Lead',{content_name:'ghid_slabire_2027'},eid);showDone(false);$('#leadForm').reset();started=false})
+    .catch(()=>{$('#ferr').textContent='Nu am putut trimite ghidul acum. Te rugăm să încerci din nou peste câteva secunde.';$('#ferr').classList.add('on')})
+    .finally(()=>{busy=false;b.disabled=false;b.textContent='Trimite-mi ghidul gratuit'});
+});
+function showDone(dup){$('#leadForm').hidden=true;$('#done').hidden=false;$('#dupNote').hidden=!dup;$('#igBtn').href=S.cfg.igUrl;$('#done h2').focus?.()}
+
+
+/* ---------- info modal ---------- */
+const INFO={privacy:['Politica de confidențialitate','<p class="upd">Ultima actualizare: 29 decembrie 2026</p><p>Această politică explică ce date personale colectăm atunci când soliciți ghidul gratuit „Cum slăbim inteligent în 2027?”, de ce le folosim, cât timp le păstrăm și ce drepturi ai. Te rugăm să o citești înainte să completezi formularul.</p><h4>1. Cine este operatorul datelor</h4><p>Datele tale sunt prelucrate de ADVANCED NUTRITION TECH S.R.L., cu numărul de înregistrare la Registrul Comerțului J2026001784004 și CIF RO53250636, care administrează brandul BAKEOLIV (denumită în continuare „noi”). Ne poți scrie oricând la <b>hello@bakeoliv.com</b> pentru orice întrebare legată de datele tale.</p><h4>2. Ce date colectăm</h4><p><b>Date pe care ni le dai tu în formular:</b> prenumele, adresa de email, numărul de WhatsApp și utilizatorul de Instagram. Dacă bifezi căsuța opțională, păstrăm și acordul tău pentru emailuri cu noutăți, împreună cu data la care l-ai dat.</p><p><b>Date colectate automat:</b> data și ora înscrierii, pagina de pe care ai venit și sursa vizitei (de exemplu, o reclamă pe Facebook sau Instagram, prin parametrii din link). Dacă accepți cookie-urile de marketing, Meta Pixel colectează și informații despre interacțiunea ta cu pagina.</p><p>Nu îți cerem date despre sănătate, greutate sau alte date sensibile prin acest formular.</p><h4>3. De ce folosim datele și pe ce bază legală</h4><p><b>Ca să îți trimitem ghidul solicitat</b> (prenumele și emailul): prelucrarea este necesară pentru a-ți oferi ce ai cerut (art. 6 alin. 1 lit. b din GDPR).</p><p><b>Ca să te putem identifica și să îți răspundem</b> (numărul de WhatsApp și utilizatorul de Instagram): ne ajută să recunoaștem solicitarea ta dacă ne scrii pe WhatsApp sau Instagram și să îți răspundem la întrebări despre ghid. Temeiul este interesul nostru legitim de a gestiona corect solicitările (art. 6 alin. 1 lit. f). Nu îți trimitem mesaje promoționale pe WhatsApp sau Instagram fără acordul tău separat.</p><p><b>Ca să îți trimitem noutăți, rețete și oferte pe email:</b> doar dacă ai bifat căsuța opțională (art. 6 alin. 1 lit. a). Ghidul îl primești oricum, și fără această bifă.</p><p><b>Ca să măsurăm reclamele</b> (Meta Pixel): doar dacă accepți cookie-urile de marketing (art. 6 alin. 1 lit. a).</p><p><b>Ca să protejăm formularul</b> împotriva înscrierilor automate și abuzurilor: interes legitim (art. 6 alin. 1 lit. f).</p><h4>4. Cui transmitem datele</h4><p>Nu vindem și nu închiriem datele tale. Le transmitem doar furnizorilor care ne ajută să funcționăm, pe baza unor contracte care îi obligă să le protejeze:</p><p>· <b>Resend, Inc.</b> (SUA), pentru trimiterea emailului cu ghidul;<br>· furnizorul nostru de email, unde primim înscrierile;<br>· <b>Vercel Inc.</b>, pentru găzduirea paginii;<br>· <b>Meta Platforms Ireland Ltd.</b>, pentru Meta Pixel, doar dacă ai acceptat cookie-urile de marketing.</p><p>Unii furnizori pot prelucra date și în afara Spațiului Economic European, de exemplu în SUA. În aceste cazuri, transferul se face pe baza garanțiilor prevăzute de GDPR, cum ar fi Cadrul UE-SUA privind protecția datelor sau clauzele contractuale standard aprobate de Comisia Europeană.</p><p>Putem divulga date autorităților doar dacă legea ne obligă.</p><h4>5. Cât timp păstrăm datele</h4><p>Datele din formular le păstrăm cel mult 3 ani de la ultima ta interacțiune cu noi (de exemplu, ultima deschidere a unui email sau ultimul mesaj), apoi le ștergem.</p><p>Dacă te dezabonezi de la emailurile cu noutăți, nu îți mai trimitem astfel de mesaje. Păstrăm doar adresa de email într-o listă de excludere, ca să ne asigurăm că nu te mai contactăm.</p><p>Dacă ne ceri ștergerea datelor, le ștergem în cel mult 30 de zile, cu excepția celor pe care legea ne obligă să le păstrăm.</p><h4>6. Cookie-uri</h4><p>Pagina folosește doar cookie-urile necesare funcționării. Meta Pixel se activează numai după ce apeși „Accept” în bannerul de cookie-uri. Îți poți schimba alegerea oricând, ștergând cookie-urile din browser; bannerul va apărea din nou.</p><h4>7. Drepturile tale</h4><p>Conform GDPR, ai dreptul:</p><p>· să afli ce date avem despre tine și să primești o copie;<br>· să ceri corectarea datelor greșite;<br>· să ceri ștergerea datelor;<br>· să ceri restricționarea prelucrării;<br>· să te opui prelucrării bazate pe interesul nostru legitim;<br>· să primești datele într-un format structurat (portabilitate);<br>· să îți retragi oricând acordul, fără să fie afectată prelucrarea făcută până atunci.</p><p>Te poți dezabona de la emailuri cu un clic, din linkul din josul fiecărui email. Pentru celelalte drepturi, scrie-ne la <b>hello@bakeoliv.com</b>. Îți răspundem în cel mult o lună.</p><p>Dacă consideri că datele tale nu sunt prelucrate corect, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.</p><h4>8. Cum protejăm datele</h4><p>Pagina folosește conexiune criptată (HTTPS). Accesul la lista de contacte este limitat la persoanele din echipă care au nevoie de ea, iar furnizorii noștri aplică propriile măsuri de securitate.</p><h4>9. Vârsta minimă</h4><p>Ghidul se adresează persoanelor de peste 18 ani. Nu colectăm în mod intenționat date de la minori. Dacă afli că un minor ne-a trimis date, scrie-ne și le vom șterge.</p><h4>10. Modificări</h4><p>Putem actualiza această politică atunci când se schimbă modul în care lucrăm cu datele. Versiunea curentă este întotdeauna pe această pagină, cu data ultimei actualizări sus.</p>']};
+function openInfo(k){const[t,b]=INFO[k];$('#imT').textContent=t;$('#imB').innerHTML=b;$('#im').classList.add('on')}
+function closeInfo(){$('#im').classList.remove('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-modal]');if(b){e.preventDefault();openInfo(b.dataset.modal)}});
+$('#imClose').onclick=closeInfo;$('#im').onclick=e=>{if(e.target.id==='im')closeInfo()};
+
+/* ---------- email preview ---------- */
+function emailHtml(l){const c=S.cfg,name=l&&l.firstName?esc(l.firstName):'';
+  const P=t=>`<p style="margin:0 0 16px;font:16px/1.65 Poppins,Arial,sans-serif;color:#262A26">${t}</p>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #EFE8DC"><tr><td style="padding:28px 32px 8px;font:600 15px Poppins,Arial,sans-serif;color:#193D32">Olivia Niță</td></tr><tr><td style="padding:16px 32px 32px">${P(name?`Bună, ${name}!`:'Bună!')}${P('Mă bucur că ai ales să începi anul cu un obiectiv clar și să faci o schimbare pentru tine.')}${P('Ți-am pregătit un ghid complet prin care să înțelegi cum să îți calculezi corect deficitul caloric, să îți construiești un plan de mese echilibrat și să obții rezultate pe termen lung.')}${P('Sper să îți fie de folos și să fie primul pas către transformarea pe care ți-o dorești în 2027.')}<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 28px"><tr><td style="background:#193D32"><a href="${esc(c.pdfUrl)}" target="_blank" style="display:inline-block;padding:15px 28px;font:600 16px Poppins,Arial,sans-serif;color:#F8F6F0;text-decoration:none">Descarcă ghidul gratuit</a></td></tr></table>${P('Cu drag,<br>Olivia Niță 🤍')}</td></tr><tr><td style="padding:18px 32px;border-top:1px solid #EFE8DC;font:12px/1.6 Poppins,Arial,sans-serif;color:#7b7d74">Primești acest email pentru că ai cerut ghidul gratuit pe bakeoliv.com.<br>ADVANCED NUTRITION TECH S.R.L. · CIF RO53250636</td></tr></table>`}
+function renderEmail(){const l=S.leads.find(x=>x.id===S.lastLead)||S.leads.at(-1);
+  $('#mHead').innerHTML=`<div class="s">Ghidul tău gratuit de slăbire pentru 2027 este aici! 🤍</div><div>From: ${esc(S.cfg.senderName)} &lt;${esc(S.cfg.senderEmail)}&gt; · To: ${esc(l?.email||'ana@exemplu.ro')}</div><div class="simn">SIMULATED · ${l?(l.emailStatus==='delivered'?'Would be sent the moment the lead is saved.':'Delivery failed in this test; the retry job would resend it.'):'Sample preview (no lead yet).'} The button links to: ${esc(S.cfg.pdfUrl)}</div>`;
+  $('#mBody').innerHTML=emailHtml(l)}
+
+/* ---------- views, device, panel ---------- */
+function setView(v){S.view=v;save();$('#v-landing').hidden=v!=='landing';$('#v-email').hidden=v!=='email';$$('#viewBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));if(v==='email')renderEmail();window.scrollTo(0,0)}
+function setDev(d){S.device=d;save();$('#stage').classList.toggle('mobile',d==='mobile');$$('#devBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d))}
+$$('#viewBtns button').forEach(b=>b.onclick=()=>setView(b.dataset.view));$$('#devBtns button').forEach(b=>b.onclick=()=>setDev(b.dataset.dev));
+function togglePanel(on){on=on??!$('#panel').classList.contains('on');$('#panel').classList.toggle('on',on);$('#panel').setAttribute('aria-hidden',!on);$('#panelBtn').setAttribute('aria-expanded',on)}
+$('#panelBtn').onclick=()=>togglePanel();$('#pClose').onclick=()=>togglePanel(false);
+$$('#ptabs button').forEach(b=>b.onclick=()=>{$$('#ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
+$$('[data-c]').forEach(i=>{i.value=S.cfg[i.dataset.c]||'';i.addEventListener('input',()=>{S.cfg[i.dataset.c]=i.value.trim();save();if(S.view==='email')renderEmail()})});
+$$('[data-cb]').forEach(i=>{i.checked=!!S.cfg[i.dataset.cb];i.addEventListener('change',()=>{S.cfg[i.dataset.cb]=i.checked;save();applyRequired()})});
+$('#tSave').onchange=e=>{S.failSave=e.target.checked;save()};$('#tMail').onchange=e=>{S.failMail=e.target.checked;save()};
+$('#resetAll').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$('#evClear').onclick=()=>{S.events=[];save();renderEvents()};
+function renderSlots(){$('#slots').innerHTML=SLOTS.map(([k,l])=>`<div class="slot"><div class="th" style="${imgFor(k)?`background-image:url(${imgFor(k)})`:''}"></div><div><b>${l}</b></div><div style="display:flex;gap:6px"><label class="pb">Upload<input type="file" accept="image/*" data-up="${k}"></label>${S.img[k]?`<button class="pb" data-rm="${k}">Reset</button>`:''}</div></div>`).join('');
+  $$('[data-up]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.img[inp.dataset.up]=cv.toDataURL('image/jpeg',.85);save();renderImages();renderSlots()};im.src=r.result};r.readAsDataURL(f)});
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{delete S.img[b.dataset.rm];save();renderImages();renderSlots()})}
+function renderCaps(){$('#caps').innerHTML=CLIENTS.map((src,i)=>`<div class="slot"><div class="th" style="background-image:url(${src})"></div><input class="pb" style="width:100%" data-cap="${i}" value="${esc(S.caps[i]||'')}" placeholder="ex. −8 kg în 4 luni"><span></span></div>`).join('');$$('[data-cap]').forEach(i=>i.addEventListener('input',()=>{S.caps[i.dataset.cap]=i.value;save();renderGallery()}))}
+function renderLeads(){$('#leadTbl').innerHTML=S.leads.length?`<table class="tbl"><thead><tr><th>Lead</th><th>Email status</th><th></th></tr></thead><tbody>${S.leads.slice().reverse().map(l=>`<tr><td><b>${esc(l.firstName||'—')}</b> <span class="st sim">SIM</span><br>${esc(l.email)}<br><span style="color:#777">${esc(l.utm_source)} · ${l.marketingConsent?'marketing: yes':'marketing: no'}</span></td><td>${l.emailStatus==='delivered'?'<span class="st ok">delivered</span>':'<span class="st fail">failed</span>'}<br><span style="color:#777">${l.attempts} attempt(s)</span></td><td>${l.emailStatus!=='delivered'?`<button class="pb" data-retry="${l.id}">Retry</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="pnote">No leads yet. Submit the form on the page.</p>';
+  $$('[data-retry]').forEach(b=>b.onclick=()=>{const l=S.leads.find(x=>x.id===b.dataset.retry);l.emailStatus='delivered';l.attempts++;save();renderLeads();ev('Email','Retry succeeded',{to:l.email})})}
+const csv=r=>r.map(x=>x.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+$('#csvBtn').onclick=()=>{const k=['firstName','email','phone','instagram','marketingConsent','marketingConsentAt','createdAt','utm_source','utm_medium','utm_campaign','utm_content','utm_term','emailStatus','attempts'];$('#csvOut').value=csv([k,...S.leads.map(l=>k.map(x=>l[x]))])};
+$('#csvCopy').onclick=()=>navigator.clipboard?.writeText($('#csvOut').value).then(()=>toast('Copied.'),()=>toast('Copy blocked; select the text instead.'));
+
+/* ---------- reveal & sticky ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}}),{threshold:.12});$$('.reveal').forEach(e=>ro.observe(e));
+const vis={hero:true,end:false};const so=new IntersectionObserver(es=>{es.forEach(x=>{if(x.target.id==='heroCta')vis.hero=x.isIntersecting;else vis.end=x.isIntersecting});$('#stk').classList.toggle('show',!vis.hero&&!vis.end)});so.observe($('#heroCta'));so.observe($('#final'));
+
+/* ---------- boot ---------- */
+renderGallery();renderImages();renderSlots();renderCaps();renderLeads();renderEvents();applyRequired();showCk();setDev(S.device);setView(S.view);
+$('#tSave').checked=S.failSave;$('#tMail').checked=S.failMail;
+if(S.consent==='yes')pixel('PageView',{page:'/ghid-slabire-2027'});
+}
+</script>
+<style>
+/* refresh: softer, more modern shapes */
+.btn{border-radius:14px}
+.hvis .photo,.about .ph-img,.tcard img{border-radius:20px}
+.tnav button{border-radius:12px}
+.hk{display:flex;width:max-content;align-items:center;gap:8px;margin-bottom:20px;background:#E3EBE0;color:var(--green);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:9px 14px 9px 11px;border-radius:999px}
+.stk .btn{border-radius:16px;min-height:56px;font-size:16px}
+@container site (max-width:759px){
+  .hdr{padding:16px 0}
+  .hero{gap:44px;padding-top:16px;padding-bottom:64px}
+  .hero h1{font-size:clamp(34px,10.4cqi,42px);max-width:none;line-height:1.06;letter-spacing:-.03em}
+  .hero .lead{margin-top:18px;font-size:16.5px;line-height:1.6}
+  .hero .btn{display:flex;width:100%;margin-top:28px;min-height:58px;font-size:16px}
+  .hero .small{text-align:center}
+  .hvis{width:100%;padding-left:36px;padding-bottom:36px}
+  .sec{padding:68px 0}
+  .h2{font-size:30px;line-height:1.12}
+  .band{padding:8px 0}
+  .band ul{gap:0}
+  .band li{padding:24px 0;border-top:1px solid rgba(248,246,240,.16);gap:6px}
+  .band li:first-child{border-top:0}
+  .band b{font-size:46px}
+  .band span{font-size:14.5px}
+  .trans .tlead{font-size:16px}
+  .track{margin-top:32px}
+  .tnav button{min-width:46px;height:46px}
+  .trans .foot .btn,.inside .btn,.final .btn{display:flex;width:100%}
+  .inside li{grid-template-columns:34px 1fr;padding:20px 0}
+  .inside h3{font-size:18px}
+  .inside li p{font-size:15px}
+  .about .ph-img{width:100%;aspect-ratio:1/1.05}
+  .about .txt p{font-size:16px}
+  .team ul{grid-template-columns:1fr 1fr;gap:10px}
+  .team li{background:rgba(255,255,255,.6);border-radius:16px;padding:14px 14px 16px}
+  .team b{font-size:15px}
+  .team span{font-size:13px;line-height:1.45}
+  .final h2{font-size:34px}
+  .final p{font-size:16.5px}
+}
+@media (max-width:600px){
+  #simbar{padding:6px 8px;gap:6px}
+  #simbar .tag,#simbar #devBtns{display:none}
+  #simbar .grp button{padding:6px 10px;min-height:32px}
+  #simbar .b{padding:6px 10px;min-height:32px}
+}
+</style>
+</body>
+</html>
