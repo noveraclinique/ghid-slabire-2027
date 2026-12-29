@@ -1,7 +1,7 @@
 // Formularul de pe pagină trimite aici datele. Funcția:
 // 1) verifică datele,
 // 2) trimite clientei emailul cu ghidul atașat (prin Resend),
-// 3) îți trimite ție un email cu înscrierea.
+// 3) salvează înscrierea într-un Google Sheet (prin Google Apps Script).
 // Cheile secrete se pun DOAR în Vercel → Settings → Environment Variables, niciodată în cod.
 const fs = require('fs');
 const path = require('path');
@@ -60,41 +60,40 @@ module.exports = async (req, res) => {
 
   const site = (process.env.SITE_URL || `https://${req.headers.host}`).replace(/\/$/, '');
   const pdfUrl = `${site}/${PDF_FILE}`;
+
+  // 1) emailul cu ghidul, cu PDF-ul atașat
+  let emailStatus = 'trimis';
   try {
     if (!PDF_B64) PDF_B64 = fs.readFileSync(path.join(ROOT, PDF_FILE)).toString('base64');
     if (!TEMPLATE) TEMPLATE = fs.readFileSync(path.join(__dirname, 'email-ghid.html'), 'utf8');
     const html = TEMPLATE.replaceAll('{{PRENUME}}', esc(lead.firstName || 'dragă')).replaceAll('{{PDF_URL}}', esc(pdfUrl));
-    const from = senderFrom(process.env.EMAIL_FROM);
-
-    // 1) emailul cu ghidul, cu PDF-ul atașat
     await resend({
-      from, to: [lead.email],
+      from: senderFrom(process.env.EMAIL_FROM), to: [lead.email],
       reply_to: process.env.EMAIL_REPLY_TO || undefined,
       subject: 'Ghidul tău gratuit de slăbire pentru 2027 este aici!',
       html,
       attachments: [{ filename: PDF_FILE, content: PDF_B64 }],
     });
-
-    // 2) înscrierea, trimisă către tine
-    if (process.env.LEAD_NOTIFY_EMAIL) {
-      const when = new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' });
-      const rows = [
-        ['Prenume', lead.firstName], ['Email', lead.email], ['WhatsApp', lead.phone],
-        ['Instagram', '@' + lead.instagram], ['Acord noutăți pe email', lead.marketingConsent ? 'DA' : 'nu'],
-        ['Sursa', [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content].filter(Boolean).join(' / ') || 'directă'],
-        ['Data', when],
-      ];
-      await resend({
-        from, to: process.env.LEAD_NOTIFY_EMAIL.split(',').map((s) => s.trim()).filter(Boolean),
-        reply_to: lead.email,
-        subject: `Înscriere nouă la ghid: ${lead.firstName || lead.email}`,
-        html: `<table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#666">${k}</td><td style="padding:6px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>`,
-        text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
-      });
-    }
-    return res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('lead error', e.message);
-    return res.status(500).json({ error: 'send' });
+    emailStatus = 'EROARE la trimitere';
+    console.error('email error', e.message);
   }
+
+  // 2) înscrierea, salvată în Google Sheet
+  let saved = false;
+  try {
+    const r = await fetch(process.env.SHEET_WEBHOOK_URL, {
+      method: 'POST', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: process.env.SHEET_TOKEN, ...lead, emailStatus }),
+    });
+    const j = await r.json().catch(() => ({}));
+    saved = r.ok && j.ok === true;
+    if (!saved) console.error('sheet error', r.status, JSON.stringify(j));
+  } catch (e) {
+    console.error('sheet error', e.message);
+  }
+
+  if (emailStatus !== 'trimis') return res.status(500).json({ error: 'send' });
+  return res.status(200).json({ ok: true, saved });
 };

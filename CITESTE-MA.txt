@@ -3,12 +3,13 @@ GHID GRATUIT 2027 – pagina reală + email automat cu ghidul atașat
 Ce face:
 - formularul trimite datele la /api/lead
 - clienta primește automat emailul cu ghidul atașat (PDF) și un buton de descărcare
-- tu primești un email cu prenume, email, WhatsApp, Instagram și sursa (reclama)
+- înscrierea (prenume, email, WhatsApp, Instagram, sursa) se salvează într-un Google Sheet
 
 Fișiere:
 - index.html ............ pagina
 - Ghid-slabire-2027.pdf . ghidul (atașat în email). Ca să îl actualizezi, înlocuiește fișierul, cu același nume.
-- api/lead.js ........... trimite emailurile prin Resend
+- api/lead.js ........... trimite emailul prin Resend și salvează înscrierea în Google Sheet
+- google-sheet-script.gs  codul pe care îl lipești în Google Sheets → Extensii → Apps Script
 - api/email-ghid.html ... textul emailului
 - vercel.json ........... setări Vercel
 
@@ -16,6 +17,7 @@ Setări în Vercel → Settings → Environment Variables:
   RESEND_API_KEY      cheia re_… din Resend (doar aici, niciodată în cod)
   EMAIL_FROM          hello@bakeoliv.com
   EMAIL_FROM_NAME     Olivia Niță
-  EMAIL_REPLY_TO      adresa unde vrei să ajungă răspunsurile clientelor
-  LEAD_NOTIFY_EMAIL   adresa (sau adresele, separate prin virgulă) unde primești înscrierile
+  EMAIL_REPLY_TO      opțional: adresa unde ajung răspunsurile la emailul cu ghidul
+  SHEET_WEBHOOK_URL   linkul aplicației web din Apps Script (se termină cu /exec)
+  SHEET_TOKEN         aceeași parolă ca în google-sheet-script.gs (Sensitive)
   SITE_URL            adresa paginii, de ex. https://ghid.bakeoliv.com
