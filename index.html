@@ -471,7 +471,7 @@ textarea.out{width:100%;min-height:110px;font:11.5px ui-monospace,monospace}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='ghid-v1';const PIXEL_ID='684945034402315';
-const DEF={senderName:'Olivia Niță',senderEmail:'hello@bakeoliv.com',pdfUrl:'https://bakeoliv.com/ghid-slabire-2027/ghid.pdf',igUrl:'https://www.instagram.com/bakeoliv/',pixelId:PIXEL_ID,phoneRequired:true,igRequired:true};
+const DEF={senderName:'Olivia Niță',senderEmail:'hello@bakeoliv.com',pdfUrl:'https://bakeoliv.com/ghid-slabire-2027/ghid.pdf',igUrl:'https://www.instagram.com/olivia.nutritie/',pixelId:PIXEL_ID,phoneRequired:true,igRequired:true};
 const CLIENTS=[1,2,3,4,5,6,7,8,13,14,15,16,17,9,10,11,12].map(n=>'clients/c'+String(n).padStart(2,'0')+'.jpg');
 let S={cfg:{...DEF},img:{},caps:{},leads:[],events:[],consent:null,failSave:false,failMail:false,view:'landing',device:'desktop'};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S={...S,...d,cfg:{...DEF,...d.cfg}}}catch(e){}

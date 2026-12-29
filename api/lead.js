@@ -81,17 +81,22 @@ module.exports = async (req, res) => {
 
   // 2) înscrierea, salvată în Google Sheet
   let saved = false;
-  try {
-    const r = await fetch(process.env.SHEET_WEBHOOK_URL, {
-      method: 'POST', redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token: process.env.SHEET_TOKEN, ...lead, emailStatus }),
-    });
-    const j = await r.json().catch(() => ({}));
-    saved = r.ok && j.ok === true;
-    if (!saved) console.error('sheet error', r.status, JSON.stringify(j));
-  } catch (e) {
-    console.error('sheet error', e.message);
+  if (!process.env.SHEET_WEBHOOK_URL || !process.env.SHEET_TOKEN) {
+    console.error('sheet error: lipsește SHEET_WEBHOOK_URL sau SHEET_TOKEN în Vercel');
+  } else {
+    try {
+      const r = await fetch(process.env.SHEET_WEBHOOK_URL.trim(), {
+        method: 'POST', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ token: process.env.SHEET_TOKEN.trim(), ...lead, emailStatus }),
+      });
+      const txt = await r.text();
+      let j = {}; try { j = JSON.parse(txt); } catch {}
+      saved = r.ok && j.ok === true;
+      if (!saved) console.error('sheet error', r.status, j.error === 'token' ? 'parola SHEET_TOKEN nu e aceeași ca în script' : txt.slice(0, 300));
+    } catch (e) {
+      console.error('sheet error', e.message);
+    }
   }
 
   if (emailStatus !== 'trimis') return res.status(500).json({ error: 'send' });

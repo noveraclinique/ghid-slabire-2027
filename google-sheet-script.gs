@@ -26,6 +26,11 @@ function doPost(e) {
   }
 }
 
+// Deschide linkul /exec în browser: dacă vezi „ok”, scriptul e publicat corect.
+function doGet() {
+  return reply({ ok: true, mesaj: 'Scriptul funcționează. Înscrierile vin prin formular.' });
+}
+
 function reply(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
